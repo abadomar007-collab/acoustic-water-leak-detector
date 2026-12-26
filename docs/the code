@@ -1,0 +1,19 @@
+# Bill of Materials (BOM)
+
+Target hardware cost is kept **under $50** to ensure reproducibility in resource-constrained regions.
+
+| Component | Model / Spec | Qty | Est. Cost (USD) | Purpose |
+| :--- | :--- | :---: | :---: | :--- |
+| Microcontroller | ESP32-WROOM-32 DevKit | 1 | $7.00 | ADC sampling, FFT/DSP, TinyML inference & alerts |
+| Acoustic Sensor | Piezoelectric Contact Disc + Pre-amp (or MAX9814) | 1 | $4.50 | Captures pipe-borne acoustic vibrations |
+| Shutoff Actuator | 12V Normally Closed Solenoid Valve (1/2") | 1 | $12.00 | Automated water shutoff upon confirmed leak |
+| Relay Module | 5V Single-Channel Optocoupler Relay | 1 | $2.00 | Switches 12V solenoid valve safely from ESP32 |
+| Power Supply | 12V 2A DC Adapter + Buck Converter (12V to 5V) | 1 | $6.50 | Powers both valve and microcontroller |
+| Local Display | 0.96" I2C OLED (SSD1306) | 1 | $3.50 | Displays live status, dB/RMS level, and alerts |
+| Enclosure & Misc | IP65 Junction Box, Pipe Clamp, Wires | 1 | $8.00 | Sensor coupling and moisture protection |
+
+**Estimated Total:** ~$43.50 USD
+
+## Notes
+- For prototype bench testing, a standard 5V LED or buzzer can substitute the 12V solenoid valve.
+- Mechanical coupling between the piezo element and the pipe surface significantly affects SNR; silicone pads or hose clamps are recommended.
